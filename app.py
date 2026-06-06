@@ -1,6 +1,6 @@
 import tkinter as tk
 from tkinter import ttk
-from contacts import load_contacts, save_contacts, add_contacts, delete_contact, search_contact
+from contacts import load_contacts, save_contacts, add_contacts, delete_contact, search_contact_name, search_contact_phone, search_contact_email
 
 def exit_app():
     save_contacts("contacts.csv", contacts)
@@ -51,39 +51,90 @@ def open_add_window():
     cancel_button.pack()
 
 def open_search_window():
+    # search_main_window = tk.Toplevel(root)
+    # search_main_window.geometry(window)
+    # search_main_window.title("Search Contact")
+
     search_window = tk.Toplevel(root)
     search_window.geometry(window)
     search_window.title("Search Contact")
 
-    label_frame = tk.Frame(search_window)
-    label_frame.pack(side=tk.TOP, expand=True, fill=tk.BOTH)
+    name_frame = tk.Frame(search_window)
+    name_frame.pack(side=tk.TOP, expand=True, fill=tk.BOTH)
 
-    name_label = tk.Label(label_frame, text="Name")
+    phone_frame = tk.Frame(search_window)
+    phone_frame.pack(side=tk.TOP, expand=True, fill=tk.BOTH)
+
+    email_frame = tk.Frame(search_window)
+    email_frame.pack(side=tk.TOP, expand=True, fill=tk.BOTH)
+
+    cancel_frame = tk.Frame(search_window)
+    cancel_frame.pack(side=tk.BOTTOM, expand=True, fill=tk.BOTH)
+
+    name_label = tk.Label(name_frame, text="Name")
     name_label.pack()
-    name_entry = tk.Entry(label_frame)
+    name_entry = tk.Entry(name_frame)
     name_entry.pack()
 
-    button_frame = tk.Frame(search_window)
-    button_frame.pack(side=tk.BOTTOM, expand=True, fill=tk.BOTH)
-
-    def search():
+    def search_name():
         name = name_entry.get()
 
-        result  = search_contact(contacts, name)
+        result  = search_contact_name(contacts, name)
         if result:
-            result_label.config(text=f"{result[0]}, {result[1]}, {result[2]}")
+            name_result_label.config(text=f"{result[0]}, {result[1]}, {result[2]}")
         else:
-            result_label.config(text="Contact not found")
+            name_result_label.config(text="Contact not found")
 
-    search_button = tk.Button(button_frame, text="Search", command=search)
-    search_button.pack()
-    result_label = tk.Label(button_frame, text="")
-    result_label.pack()
+    search_name_button = tk.Button(name_frame, text="Search Name", command=search_name)
+    search_name_button.pack()
+    name_result_label = tk.Label(name_frame, text="")
+    name_result_label.pack()
+
+
+    phone_label = tk.Label(phone_frame, text="Phone")
+    phone_label.pack()
+    phone_entry = tk.Entry(phone_frame)
+    phone_entry.pack()
+
+    def search_phone():
+        phone = phone_entry.get()
+
+        result  = search_contact_phone(contacts, phone)
+        if result:
+            phone_result_label.config(text=f"{result[0]}, {result[1]}, {result[2]}")
+        else:
+            phone_result_label.config(text="Contact not found")
+
+    search_phone_button = tk.Button(phone_frame, text="Search Phone", command=search_phone)
+    search_phone_button.pack()
+    phone_result_label = tk.Label(phone_frame, text="")
+    phone_result_label.pack()
+    
+    email_label = tk.Label(email_frame, text="Email")
+    email_label.pack()
+    email_entry = tk.Entry(email_frame)
+    email_entry.pack()
+
+
+    def search_email():
+        email = email_entry.get()
+
+        result  = search_contact_email(contacts, email)
+        if result:
+            email_result_label.config(text=f"{result[0]}, {result[1]}, {result[2]}")
+        else:
+            email_result_label.config(text="Contact not found")
+
+
+    search_email_button = tk.Button(email_frame, text="Search Email", command=search_email)
+    search_email_button.pack()
+    email_result_label = tk.Label(email_frame, text="")
+    email_result_label.pack()
 
     def cancel_window():
         search_window.destroy()
 
-    cancel_button = tk.Button(button_frame, text="Cancel", command=cancel_window)
+    cancel_button = tk.Button(cancel_frame, text="Cancel", command=cancel_window)
     cancel_button.pack()
 
 def open_delete_window():

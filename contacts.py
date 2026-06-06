@@ -15,7 +15,7 @@ def load_contacts(filename):
 
 def save_contacts(filename, contact_list):
     try:
-        with open(filename, "w") as file:
+        with open(filename, "w", newline="") as file:
             writer = csv.writer(file)
             for contact in contact_list:
                 writer.writerow(contact)
@@ -25,10 +25,19 @@ def save_contacts(filename, contact_list):
 def add_contacts(contact_list, name, phone, email):
     contact_list.append([name,phone,email])
 
-def search_contact(contact_list, name):
-    found = False
+def search_contact_name(contact_list, name):
     for contact in contact_list:
         if name == contact[0]:
+            return contact
+        
+def search_contact_phone(contact_list, phone):
+    for contact in contact_list:
+        if phone == contact[1]:
+            return contact
+        
+def search_contact_email(contact_list, email):
+    for contact in contact_list:
+        if email == contact[2]:
             return contact
 
 def delete_contact(contact_list, name):
